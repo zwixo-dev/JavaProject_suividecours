@@ -4,8 +4,8 @@ public class Main {
     public static void main(String[] args) {
         // --- global vars ---
         Scanner scan = new Scanner(System.in);
-        Secretaire secretaire;
-        int choice, adminChoice;
+        Secretaire secretaire = new Secretaire(0, null, null, null, null, null, null, null);
+        int choice, adminChoice, secretaireChoice;
 
         int id = 0;
         Admin admin = new Admin(
@@ -17,33 +17,70 @@ public class Main {
                 "yalami",
                 "Pass1234!",
                 "ADMIN",
-                "Super Admin"
-        );
+                "Super Admin");
 
         // --- running programme ---
 
         do {
             afficheRoles();
             choice = scan.nextInt();
+            scan.nextLine();
 
             switch (choice) {
                 case 1:
                     clearConsole();
-                    do {
-                        System.out.println("----------- Admin role -----------");
-                        admin.admin_roles();
-                        adminChoice = scan.nextInt();
-                        scan.nextLine();
-                        adminControl(adminChoice, admin, scan, ++id);
-                    } while (adminChoice != 0);
-                    clearConsole();
+                    System.out.println("----------- Admin role -----------");
+                    System.out.println("Entrer votre Login : ");
+                    String login = scan.nextLine();
+                    System.out.println("Entrer votre password : ");
+                    String mdp = scan.nextLine();
+
+                    // authentification
+                    if (admin.seConnecter(login, mdp)) {
+                        clearConsole();
+                        System.out.println("## accès autorisé ##");
+                        do {
+                            admin.admin_roles();
+                            System.out.println("Qu'est-ce que tu veux faire ?");
+                            adminChoice = scan.nextInt();
+                            scan.nextLine();
+                            adminControl(adminChoice, admin, scan, ++id);
+                        } while (adminChoice != 0);
+                        clearConsole();
+                    } else {
+                        System.out.println("## Votre mot de passe ou votre login est incorrect ##");
+                    }
                     break;
 
                 case 2:
                     clearConsole();
-                    System.out.println("Secretaire role");
-                    break;
+                    System.out.println("----------- Secretaire role -----------");
+                    System.out.println("Entrer votre Login : ");
+                    String loginSecretaire = scan.nextLine();
+                    System.out.println("Entrer votre password : ");
+                    String mdpSecretaire = scan.nextLine();
 
+                    Secretaire connected = null;
+                    for (int i = 0; i < admin.Secretaires.size(); i++) {
+                        Secretaire s = admin.Secretaires.get(i);
+                        if (s.seConnecter(loginSecretaire, mdpSecretaire)) {
+                            connected = s;
+                            break;
+                        }
+                    }
+
+                    if (connected != null) {
+                        do {
+                            connected.secraitaire_roles();
+                            System.out.println("Qu'est-ce que tu veux faire ?");
+                            secretaireChoice = scan.nextInt();
+                            scan.nextLine();
+                        } while (secretaireChoice != 0);
+                        clearConsole();
+                    } else {
+                        System.out.println("Votre mot de passe ou votre login est incorrect");
+                    }
+                    break;
                 case 3:
                     clearConsole();
                     System.out.println("Enseignant role");
@@ -80,24 +117,24 @@ public class Main {
         System.out.println("4) Etudiant");
         System.out.println("0) Quitter");
     }
-    
+
     public static void adminControl(int choice, Admin admin, Scanner scan, int id) {
         switch (choice) {
             case 1:
-                id+=1;
+                id += 1;
                 System.out.println("Créer compte Secrétaire");
                 System.out.println("Nom Secrétaire : ");
-                String nom       = scan.nextLine();
+                String nom = scan.nextLine();
                 System.out.println("Prenom Secrétaire : ");
-                String prenom    = scan.nextLine();
+                String prenom = scan.nextLine();
                 System.out.println("Email Secrétaire : ");
-                String email     = scan.nextLine();
+                String email = scan.nextLine();
                 System.out.println("Tel Secrétaire : ");
                 String telephone = scan.nextLine();
                 System.out.println("Login Secrétaire : ");
-                String login     = scan.nextLine();
+                String login = scan.nextLine();
                 System.out.println("Mot de passe Secrétaire : ");
-                String mdp       = scan.nextLine();
+                String mdp = scan.nextLine();
                 Secretaire newSecretaire = new Secretaire(id, nom, prenom, email, telephone, login, mdp, "SECRETAIRE");
                 admin.creerCompteSecretaire(newSecretaire);
                 admin.gererDroitsAcces();
