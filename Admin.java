@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Admin extends Utilisateur{
     // --- attributs ---
     private String niveauAcces;
-    private ArrayList<Secretaire> Secretaires;
+    protected ArrayList<Secretaire> Secretaires;
 
     // --- constructors ---
     public Admin(int id, String nom, String prenom, String email, String telephone, String login,
@@ -44,9 +44,10 @@ public class Admin extends Utilisateur{
     
     // --- function qui affiche juste les roles de Admin ---
     public void admin_roles(){
-        System.out.println("1) creer Compte Secretaire");
-        System.out.println("2) configurer Tarif Cours");
-        System.out.println("3) consulter Statistiques Financieres");
-        System.out.println("4) gerer Droits Acces");
+        System.out.println("1) Creer Compte Secretaire");
+        System.out.println("2) Configurer Tarif Cours");
+        System.out.println("3) Consulter Statistiques Financieres");
+        System.out.println("4) Gerer Droits Acces");
     }
+
 }

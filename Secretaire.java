@@ -31,4 +31,13 @@ public class Secretaire extends Utilisateur{
         System.out.println("enregistrerPaiement");
     }
 
+    
+    // --- function qui affiche juste les roles de Secraitaire ---
+    public void secraitaire_roles(){
+        System.out.println("1) Inscrire Etudaint");
+        System.out.println("2) Affecter Etudiant Classe");
+        System.out.println("3) Modifier Horaire");
+        System.out.println("4) Enregistrer Paiement");
+    }
+
 }
