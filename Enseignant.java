@@ -34,5 +34,12 @@ public class Enseignant extends Utilisateur{
     public double calculerSalaireMensuel(){
         return 0.0;
     }
+
+    public void enseignant_roles(){
+        System.out.println("1) Consulter emploi du temps");
+        System.out.println("2) marquerPresence");
+        System.out.println("3) Ajouter note evaluation");
+        System.out.println("4) Calculer salaire mensuel");
+    }
     
 }
