@@ -4,7 +4,7 @@ public class Main {
     public static void main(String[] args) {
         // --- global vars ---
         Scanner scan = new Scanner(System.in);
-        Secretaire secretaire = new Secretaire(0, null, null, null, null, null, null, null);
+        Ecole IGA_ECOLE = new Ecole("IGA", "XXXXXXXXXXX", "0655050505");
         int choice, adminChoice, secretaireChoice;
 
         int id = 0;
@@ -44,7 +44,10 @@ public class Main {
                             System.out.println("Qu'est-ce que tu veux faire ?");
                             adminChoice = scan.nextInt();
                             scan.nextLine();
-                            adminControl(adminChoice, admin, scan, ++id);
+                            if (adminChoice == 1) {
+                                id++;
+                            }
+                            adminControl(adminChoice, admin, IGA_ECOLE, scan, id);
                         } while (adminChoice != 0);
                         clearConsole();
                     } else {
@@ -54,36 +57,60 @@ public class Main {
 
                 case 2:
                     clearConsole();
+                    // authentification
                     System.out.println("----------- Secretaire role -----------");
                     System.out.println("Entrer votre Login : ");
                     String loginSecretaire = scan.nextLine();
                     System.out.println("Entrer votre password : ");
                     String mdpSecretaire = scan.nextLine();
 
-                    Secretaire connected = null;
-                    for (int i = 0; i < admin.Secretaires.size(); i++) {
-                        Secretaire s = admin.Secretaires.get(i);
-                        if (s.seConnecter(loginSecretaire, mdpSecretaire)) {
-                            connected = s;
-                            break;
+                    // si les comptes des secretaire exist
+                    if (IGA_ECOLE.lisSESecretaires.size() != 0) {
+                        Secretaire connected = null;
+                        for (int i = 0; i < IGA_ECOLE.lisSESecretaires.size(); i++) {
+                            Secretaire s = IGA_ECOLE.lisSESecretaires.get(i);
+                            if (s.seConnecter(loginSecretaire, mdpSecretaire)) {
+                                connected = s;
+                                break;
+                            }
                         }
-                    }
 
-                    if (connected != null) {
-                        do {
-                            connected.secraitaire_roles();
-                            System.out.println("Qu'est-ce que tu veux faire ?");
-                            secretaireChoice = scan.nextInt();
-                            scan.nextLine();
-                        } while (secretaireChoice != 0);
-                        clearConsole();
+                        if (connected != null) {
+                            clearConsole();
+                            System.out.println("## accès autorisé ##");
+                            do {
+                                connected.secraitaire_roles();
+                                System.out.println("Qu'est-ce que tu veux faire ?");
+                                secretaireChoice = scan.nextInt();
+                                scan.nextLine();
+                                if (secretaireChoice == 1) {
+                                    id++;
+                                }
+                                secretaireControl(secretaireChoice, IGA_ECOLE, scan, id);
+                            } while (secretaireChoice != 0);
+                            clearConsole();
+                        } else {
+                            System.out.println("## Votre mot de passe ou votre login est incorrect ##");
+                        }
                     } else {
-                        System.out.println("Votre mot de passe ou votre login est incorrect");
+                        System.out.println("Se compte n'existe pas demander l'Admin d'ajouter");
                     }
                     break;
+
                 case 3:
                     clearConsole();
-                    System.out.println("Enseignant role");
+                    // System.out.println("----------- Enseignant role -----------");
+                    // System.out.println("Entrer votre Login : ");
+                    // String loginEnseignant = scan.nextLine();
+                    // System.out.println("Entrer votre password : ");
+                    // String mdpEnseignant = scan.nextLine();
+                    // if (true) {
+                    // System.out.println("## accès autorisé ##");
+                    // enseignant.enseignant_roles();
+                    // System.out.println("Qu'est-ce que tu veux faire ?");
+                    // } else{
+                    // System.out.println("Votre mot de passe ou votre login est incorrect");
+                    // }
                     break;
 
                 case 4:
@@ -118,10 +145,9 @@ public class Main {
         System.out.println("0) Quitter");
     }
 
-    public static void adminControl(int choice, Admin admin, Scanner scan, int id) {
+    public static void adminControl(int choice, Admin admin, Ecole ecole, Scanner scan, int id) {
         switch (choice) {
             case 1:
-                id += 1;
                 System.out.println("Créer compte Secrétaire");
                 System.out.println("Nom Secrétaire : ");
                 String nom = scan.nextLine();
@@ -135,9 +161,13 @@ public class Main {
                 String login = scan.nextLine();
                 System.out.println("Mot de passe Secrétaire : ");
                 String mdp = scan.nextLine();
-                Secretaire newSecretaire = new Secretaire(id, nom, prenom, email, telephone, login, mdp, "SECRETAIRE");
-                admin.creerCompteSecretaire(newSecretaire);
-                admin.gererDroitsAcces();
+                if (nom !="" && prenom!="" && email!="" && telephone!="" && login!="" && mdp!="") {
+                    Secretaire newSecretaire = new Secretaire(id, nom, prenom, email, telephone, login, mdp, "SECRETAIRE");
+                    admin.creerCompteSecretaire(ecole, newSecretaire);
+                } else{
+                    System.out.println("le compte de Secrétaire pas cree car il exist des valeurs NULL !");
+                }
+                // admin.gererDroitsAcces(ecole);
                 break;
 
             case 2:
@@ -150,6 +180,7 @@ public class Main {
 
             case 4:
                 System.out.println("4) Gérer droits d'accès");
+                // admin.gererDroitsAcces(ecole);
                 break;
 
             case 0:
@@ -161,4 +192,58 @@ public class Main {
                 break;
         }
     }
+
+    public static void secretaireControl(int choice, Ecole ecole, Scanner scan, int id){
+        switch (choice) {
+            case 1:
+                System.out.println("Créer compte Etudiant");
+                System.out.println("Nom Etudiant : ");
+                String nomEtd       = scan.nextLine();
+                System.out.println("Prenom Etudiant : ");
+                String prenomEtd    = scan.nextLine();
+                System.out.println("Email Etudiant : ");
+                String emailEtd     = scan.nextLine();
+                System.out.println("Telephone Etudiant : ");
+                String telEtd       = scan.nextLine();
+                System.out.println("Login Etudiant : ");
+                String loginEtd     = scan.nextLine();
+                System.out.println("Mot de passe Etudiant : ");
+                String mdpEtd       = scan.nextLine();
+                System.out.println("Nieau Etudiant : ");
+                String niveauEtd    = scan.nextLine();
+                System.out.println("Filiere Etudiant : ");
+                String filiereEtd   = scan.nextLine();
+                System.out.println("Telephone Tuteur Etudiant : ");
+                String telTuteur    = scan.nextLine();
+                System.out.println("Status du paiment (Valid/NonValid): ");
+                String statusPaiment= scan.nextLine();
+
+                if(statusPaiment.equalsIgnoreCase("valid") && nomEtd!="" && prenomEtd!="" && emailEtd!="" && telEtd!="" && loginEtd!=""
+                    && mdpEtd!="" && niveauEtd!="" && filiereEtd!="" && telTuteur!=""){
+                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd, statusPaiment, niveauEtd, filiereEtd, telTuteur, true);
+                    ecole.ajouterUtilisateur(newEtudiant);
+                } else if (statusPaiment.equalsIgnoreCase("nonvalid") && nomEtd!="" && prenomEtd!="" && emailEtd!="" && telEtd!="" && loginEtd!=""
+                    && mdpEtd!="" && niveauEtd!="" && filiereEtd!="" && telTuteur!="") {
+                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd, statusPaiment, niveauEtd, filiereEtd, telTuteur, false);
+                    ecole.ajouterUtilisateur(newEtudiant);
+                }else{
+                    System.out.println("## saisir le statut de paiement correctement ##");
+                }
+            break;
+
+            case 2:
+                
+            break;
+
+            case 3:
+            break;
+
+            case 4:
+            break;
+
+            default:
+            break;
+        }
+    }
+
 }
