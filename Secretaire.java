@@ -7,8 +7,8 @@ public class Secretaire extends Utilisateur{
 
     // --- methods ---
     // inscrireEtudiant(Ecole ecole, Etudiant e) void
-    public void inscrireEtudiant(){
-        System.out.println("inscrireEtudiant");
+    public void inscrireEtudiant(Ecole ecole, Etudiant e){
+        ecole.ajouterUtilisateur(e);
     }
 
     // affecterEtudiantClasse(Etudiant e, Classe c) boolean
