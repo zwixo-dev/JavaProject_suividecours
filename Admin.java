@@ -1,9 +1,6 @@
-import java.util.ArrayList;
-
 public class Admin extends Utilisateur{
     // --- attributs ---
     private String niveauAcces;
-    protected ArrayList<Secretaire> Secretaires;
 
     // --- constructors ---
     public Admin(int id, String nom, String prenom, String email, String telephone, String login,
@@ -11,12 +8,11 @@ public class Admin extends Utilisateur{
 
         super(id, nom, prenom, email, telephone, login, motDePasse, role);
         this.niveauAcces = niveauAcces;
-        this.Secretaires = new ArrayList<>();
     }
 
     // --- methods  --- 
-    public void creerCompteSecretaire(Secretaire s){
-        this.Secretaires.add(s);
+    public void creerCompteSecretaire(Ecole ecole, Secretaire s){
+        ecole.ajouterUtilisateur(s);
         System.out.println("Secretaire ## "+ s.nom + " "  + s.prenom +" ## a ete ajoute");
     }
     
@@ -30,9 +26,9 @@ public class Admin extends Utilisateur{
 
     public void gererDroitsAcces(){
         System.out.println("-------------- gererDroitsAcces -----------------");
-        for(Secretaire s: Secretaires){
-            System.out.println(s);
-        }
+        // for(Secretaire s: Secretaires){
+        //     System.out.println(s);
+        // }
     }
 
     // --- afficher les informations de l'admin 
@@ -41,7 +37,7 @@ public class Admin extends Utilisateur{
         " telephone : " + this.telephone + " login : " + this.login + " password : " + this.motDePasse + 
         " niveauAcces " + this.niveauAcces;
     }
-    
+   
     // --- function qui affiche juste les roles de Admin ---
     public void admin_roles(){
         System.out.println("1) Creer Compte Secretaire");
