@@ -4,8 +4,8 @@ public class Main {
     public static void main(String[] args) {
         // --- global vars ---
         Scanner scan = new Scanner(System.in);
-        Ecole IGA_ECOLE = new Ecole("IGA", "XXXXXXXXXXX", "0655050505");
-        int choice, adminChoice, secretaireChoice;
+        Ecole IGA_ECOLE = new Ecole("IGA", "IGA Belvédère", "+212(0)52224");
+        int choice, adminChoice, secretaireChoice, enseignantChoice;
 
         int id = 0;
         Admin admin = new Admin(
@@ -44,7 +44,7 @@ public class Main {
                             System.out.println("Qu'est-ce que tu veux faire ?");
                             adminChoice = scan.nextInt();
                             scan.nextLine();
-                            if (adminChoice == 1) {
+                            if (adminChoice == 1 || adminChoice == 2) {
                                 id++;
                             }
                             adminControl(adminChoice, admin, IGA_ECOLE, scan, id);
@@ -65,10 +65,10 @@ public class Main {
                     String mdpSecretaire = scan.nextLine();
 
                     // si les comptes des secretaire exist
-                    if (IGA_ECOLE.lisSESecretaires.size() != 0) {
+                    if (IGA_ECOLE.listeSecretaires.size() != 0) {
                         Secretaire connected = null;
-                        for (int i = 0; i < IGA_ECOLE.lisSESecretaires.size(); i++) {
-                            Secretaire s = IGA_ECOLE.lisSESecretaires.get(i);
+                        for (int i = 0; i < IGA_ECOLE.listeSecretaires.size(); i++) {
+                            Secretaire s = IGA_ECOLE.listeSecretaires.get(i);
                             if (s.seConnecter(loginSecretaire, mdpSecretaire)) {
                                 connected = s;
                                 break;
@@ -93,24 +93,42 @@ public class Main {
                             System.out.println("## Votre mot de passe ou votre login est incorrect ##");
                         }
                     } else {
-                        System.out.println("Se compte n'existe pas demander l'Admin d'ajouter");
+                        System.out.println("## Se compte n'existe pas demander l'Admin d'ajouter ##");
                     }
                     break;
 
                 case 3:
                     clearConsole();
-                    // System.out.println("----------- Enseignant role -----------");
-                    // System.out.println("Entrer votre Login : ");
-                    // String loginEnseignant = scan.nextLine();
-                    // System.out.println("Entrer votre password : ");
-                    // String mdpEnseignant = scan.nextLine();
-                    // if (true) {
-                    // System.out.println("## accès autorisé ##");
-                    // enseignant.enseignant_roles();
-                    // System.out.println("Qu'est-ce que tu veux faire ?");
-                    // } else{
-                    // System.out.println("Votre mot de passe ou votre login est incorrect");
-                    // }
+                    System.out.println("----------- Enseignant role -----------");
+                    System.out.println("Entrer votre Login : ");
+                    String loginEnseignant = scan.nextLine();
+                    System.out.println("Entrer votre password : ");
+                    String mdpEnseignant = scan.nextLine();
+                    if (IGA_ECOLE.listeEnseignants.size() != 0) {
+                        Enseignant connected = null;
+                        for (int i = 0; i < IGA_ECOLE.listeEnseignants.size(); i++) {
+                            Enseignant e = IGA_ECOLE.listeEnseignants.get(i);
+                            if (e.seConnecter(loginEnseignant, mdpEnseignant)) {
+                                connected = e;
+                                break;
+                            }
+                        }
+
+                        if (connected != null) {
+                            clearConsole();
+                            System.out.println("## accès autorisé ##");
+                            do {
+                                connected.enseignant_roles();
+                                enseignantChoice = scan.nextInt();
+                                scan.nextLine();
+                                enseignantControl(enseignantChoice);
+                            } while (enseignantChoice != 0);
+                        } else {
+                            System.out.println("## Votre mot de passe ou votre login est incorrect ##");
+                        }
+                    } else {
+                        System.out.println("## Se compte n'existe pas demander l'Admin d'ajouter ##");
+                    }
                     break;
 
                 case 4:
@@ -161,24 +179,57 @@ public class Main {
                 String login = scan.nextLine();
                 System.out.println("Mot de passe Secrétaire : ");
                 String mdp = scan.nextLine();
-                if (nom !="" && prenom!="" && email!="" && telephone!="" && login!="" && mdp!="") {
-                    Secretaire newSecretaire = new Secretaire(id, nom, prenom, email, telephone, login, mdp, "SECRETAIRE");
+                if (nom != "" && prenom != "" && email != "" && telephone != "" && login != "" && mdp != "") {
+                    Secretaire newSecretaire = new Secretaire(id, nom, prenom, email, telephone, login, mdp,
+                            "SECRETAIRE");
                     admin.creerCompteSecretaire(ecole, newSecretaire);
-                } else{
+                } else {
                     System.out.println("le compte de Secrétaire pas cree car il exist des valeurs NULL !");
                 }
                 // admin.gererDroitsAcces(ecole);
                 break;
 
             case 2:
-                System.out.println("2) Configurer tarif cours");
+                System.out.println("Créer compte Enseignant");
+                System.out.println("Nom Enseignant: ");
+                String nomEns = scan.nextLine();
+                System.out.println("Prenom Enseignant: ");
+                String prenomEns = scan.nextLine();
+                System.out.println("Email Enseignant: ");
+                String emailEns = scan.nextLine();
+                System.out.println("Telephone Enseignant: ");
+                String telEns = scan.nextLine();
+                System.out.println("Login Enseignant: ");
+                String loginEns = scan.nextLine();
+                System.out.println("Mot de passe Enseignant: ");
+                String mdpEns = scan.nextLine();
+                System.out.println("Role Enseignant: ");
+                String roleEns = scan.nextLine();
+                System.out.println("Specialite Enseignant: ");
+                String specEns = scan.nextLine();
+                System.out.println("Tarif Horaire Enseignant: ");
+                double tarifHoraire = scan.nextDouble();
+
+                if (nomEns != "" && prenomEns != "" && emailEns != "" && telEns != "" && loginEns != "" && mdpEns != ""
+                        && roleEns != ""
+                        && specEns != "" && tarifHoraire > 0) {
+                    Enseignant newEnseignant = new Enseignant(id, nomEns, prenomEns, emailEns, telEns, loginEns, mdpEns,
+                            roleEns, specEns, tarifHoraire);
+                    ecole.ajouterUtilisateur(newEnseignant);
+                } else {
+                    System.out.println("## Entrer tout les valeurs de l'enseignant ##");
+                }
                 break;
 
             case 3:
-                System.out.println("3) Consulter statistiques financières");
+                System.out.println("2) Configurer tarif cours");
                 break;
 
             case 4:
+                admin.consulterStatistiquesFinancieres(ecole);
+                break;
+
+            case 5:
                 System.out.println("4) Gérer droits d'accès");
                 // admin.gererDroitsAcces(ecole);
                 break;
@@ -193,56 +244,87 @@ public class Main {
         }
     }
 
-    public static void secretaireControl(int choice, Ecole ecole, Scanner scan, int id){
+    public static void secretaireControl(int choice, Ecole ecole, Scanner scan, int id) {
         switch (choice) {
             case 1:
                 System.out.println("Créer compte Etudiant");
                 System.out.println("Nom Etudiant : ");
-                String nomEtd       = scan.nextLine();
+                String nomEtd = scan.nextLine();
                 System.out.println("Prenom Etudiant : ");
-                String prenomEtd    = scan.nextLine();
+                String prenomEtd = scan.nextLine();
                 System.out.println("Email Etudiant : ");
-                String emailEtd     = scan.nextLine();
+                String emailEtd = scan.nextLine();
                 System.out.println("Telephone Etudiant : ");
-                String telEtd       = scan.nextLine();
+                String telEtd = scan.nextLine();
                 System.out.println("Login Etudiant : ");
-                String loginEtd     = scan.nextLine();
+                String loginEtd = scan.nextLine();
                 System.out.println("Mot de passe Etudiant : ");
-                String mdpEtd       = scan.nextLine();
+                String mdpEtd = scan.nextLine();
                 System.out.println("Nieau Etudiant : ");
-                String niveauEtd    = scan.nextLine();
+                String niveauEtd = scan.nextLine();
                 System.out.println("Filiere Etudiant : ");
-                String filiereEtd   = scan.nextLine();
+                String filiereEtd = scan.nextLine();
                 System.out.println("Telephone Tuteur Etudiant : ");
-                String telTuteur    = scan.nextLine();
+                String telTuteur = scan.nextLine();
                 System.out.println("Status du paiment (Valid/NonValid): ");
-                String statusPaiment= scan.nextLine();
+                String statusPaiment = scan.nextLine();
 
-                if(statusPaiment.equalsIgnoreCase("valid") && nomEtd!="" && prenomEtd!="" && emailEtd!="" && telEtd!="" && loginEtd!=""
-                    && mdpEtd!="" && niveauEtd!="" && filiereEtd!="" && telTuteur!=""){
-                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd, statusPaiment, niveauEtd, filiereEtd, telTuteur, true);
+                if (statusPaiment.equalsIgnoreCase("valid") && nomEtd != "" && prenomEtd != "" && emailEtd != ""
+                        && telEtd != "" && loginEtd != ""
+                        && mdpEtd != "" && niveauEtd != "" && filiereEtd != "" && telTuteur != "") {
+                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd,
+                            statusPaiment, niveauEtd, filiereEtd, telTuteur, true);
                     ecole.ajouterUtilisateur(newEtudiant);
-                } else if (statusPaiment.equalsIgnoreCase("nonvalid") && nomEtd!="" && prenomEtd!="" && emailEtd!="" && telEtd!="" && loginEtd!=""
-                    && mdpEtd!="" && niveauEtd!="" && filiereEtd!="" && telTuteur!="") {
-                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd, statusPaiment, niveauEtd, filiereEtd, telTuteur, false);
+                } else if (statusPaiment.equalsIgnoreCase("nonvalid") && nomEtd != "" && prenomEtd != ""
+                        && emailEtd != "" && telEtd != "" && loginEtd != ""
+                        && mdpEtd != "" && niveauEtd != "" && filiereEtd != "" && telTuteur != "") {
+                    Etudiant newEtudiant = new Etudiant(id, nomEtd, prenomEtd, emailEtd, telEtd, loginEtd, mdpEtd,
+                            statusPaiment, niveauEtd, filiereEtd, telTuteur, false);
                     ecole.ajouterUtilisateur(newEtudiant);
-                }else{
+                } else {
                     System.out.println("## saisir le statut de paiement correctement ##");
                 }
-            break;
+                break;
 
             case 2:
-                
             break;
 
             case 3:
-            break;
+                break;
 
             case 4:
-            break;
+                break;
 
             default:
-            break;
+                break;
+        }
+    }
+
+    public static void enseignantControl(int choice) {
+        switch (choice) {
+
+            case 1:
+                System.out.println("1) Consulter Emploi Du temps");
+                break;
+
+            case 2:
+                System.out.println("2) Marquer Presence");
+                break;
+
+            case 3:
+                System.out.println("3) Ajouter Note Evaluation");
+                break;
+
+            case 4:
+                System.out.println("4) Calculer Salaire Mensuel");
+                break;
+
+            case 0:
+                System.out.println("Retour au menu principal.");
+                break;
+
+            default:
+                break;
         }
     }
 

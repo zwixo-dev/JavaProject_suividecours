@@ -36,10 +36,10 @@ public class Enseignant extends Utilisateur{
     }
 
     public void enseignant_roles(){
-        System.out.println("1) Consulter emploi du temps");
-        System.out.println("2) marquerPresence");
-        System.out.println("3) Ajouter note evaluation");
-        System.out.println("4) Calculer salaire mensuel");
+        System.out.println("1) Consulter Emploi Du temps");
+        System.out.println("2) Marquer Presence");
+        System.out.println("3) Ajouter Note Evaluation");
+        System.out.println("4) Calculer Salaire Mensuel");
     }
     
 }
